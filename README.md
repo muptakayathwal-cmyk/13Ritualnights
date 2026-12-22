@@ -4,7 +4,7 @@
 
 A cosy, playful take on the 13 wishes ritual. Write thirteen wishes, burn one each night of the Twelve Nights, and keep the last one for yourself.
 
-**Play it here: [https://muptakayathwal-cmyk.github.io/13ritualnights/](https://muptakayathwal-cmyk.github.io/13ritualnights/)**
+**Play it here: [https://muptakayathwal-cmyk.github.io/13Ritualnights/](https://muptakayathwal-cmyk.github.io/13Ritualnights/)**
 
 ## How it works
 
