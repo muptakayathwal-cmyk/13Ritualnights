@@ -4,7 +4,7 @@
 
 A cosy, playful take on the 13 wishes ritual. Write thirteen wishes, burn one each night of the Twelve Nights, and keep the last one for yourself.
 
-**Play it here: [https://muptakayathwal-cmyk.github.io/13Ritualnights-/](https://muptakayathwal-cmyk.github.io/13Ritualnights-/)**
+**Play it here: [https://muptakayathwal-cmyk.github.io/13ritualnights/](https://muptakayathwal-cmyk.github.io/13ritualnights/)**
 
 ## How it works
 
@@ -49,8 +49,8 @@ Plain HTML, CSS and JavaScript, with no libraries and no build step.
 ### Run it on your computer
 
 ```sh
-git clone https://github.com/muptakayathwal-cmyk/13Ritualnights-.git
-cd 13Ritualnights-
+git clone https://github.com/muptakayathwal-cmyk/13ritualnights.git
+cd 13ritualnights
 python3 -m http.server 8000
 ```
 
