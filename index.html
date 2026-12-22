@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thirteen Wishes</title>
+<meta name="claude:search" content="A playful web version of the 13 wishes ritual from the Twelve Nights, also called Rauhnächte. You pick a paper, write or dictate thirteen wishes, fold them, shake the bowl (or your phone), then drag one chit into the fire each night from 21 or 24 December. A black cat reads the smoke and the last wish is yours. An illustrated parallax room with three moods: candlelit witch, plant desk and snowed in, with meditation sounds.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Write thirteen wishes, burn one each night of the Twelve Nights, and keep the last one for yourself. A cosy, playful take on the 13 wishes ritual.">
+<meta name="theme-color" content="#2b110b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Thirteen Wishes">
+<meta property="og:description" content="Write thirteen wishes. Burn twelve without looking. The last one is yours to make happen.">
+<meta property="og:image" content="https://muptakayathwal-cmyk.github.io/13Ritualnights-/cover.jpg">
+<meta property="og:url" content="https://muptakayathwal-cmyk.github.io/13Ritualnights-/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Henny+Penny&family=Kalam&family=Macondo&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-step="title" data-vibe="candle">
+
+<div id="stage" aria-hidden="true">
+  <canvas id="back"></canvas>
+  <div id="glow"></div>
+  <canvas id="burn" width="150" height="150"></canvas>
+  <canvas id="fx"></canvas>
+  <div id="cat"></div>
+  <div id="vig"></div>
+</div>
+<div id="actors"></div>
+<div id="scrim"></div>
+<div id="dark"></div>
+
+<header>
+  <button id="bNights" class="tag wide" type="button"><svg viewBox="0 0 24 24"><path d="M15 3a9.5 9.5 0 1 0 6 14a8 8 0 1 1-6-14Z"/></svg><span id="nightLabel">When to burn</span></button>
+  <span class="gap"></span>
+  <button id="bVibe" class="tag" type="button" aria-label="Change the vibe"><svg viewBox="0 0 24 24"><path d="M9 21V11h6v10ZM12 9c-3-2-1.500-4.500 0-7c1.500 2.500 3 5 0 7Z"/><path d="M5 21h14"/></svg></button>
+  <button id="bSound" class="tag" type="button" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.500h4L13 5v14l-5-4.500H4Z"/><path class="on" d="M16.500 9q2 3 0 6M19 6.500q4 5.500 0 11"/><path class="off" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button>
+  <button id="bHelp" class="tag" type="button" aria-label="How the ritual works"><svg viewBox="0 0 24 24"><path d="M8.500 9c0-5 7.500-5 7.500-.5c0 3-4 3-4 6"/><path d="M12 18.500v.3"/></svg></button>
+</header>
+
+<div id="bubble" role="status" aria-live="polite"><p></p></div>
+
+<main>
+  <section id="s-title">
+    <h1><span>Thirteen</span> <span>Wishes</span></h1>
+    <div class="foot">
+      <p class="lead">Write thirteen. Burn twelve without looking. The last one is yours to make happen.</p>
+      <button id="go" class="btn" type="button">Cut some paper</button>
+    </div>
+  </section>
+
+  <section id="s-paper" class="sheetpanel">
+    <h2>Pick your paper</h2>
+    <p>All thirteen chits match, so nobody can tell them apart. Not even you.</p>
+    <fieldset><legend>Colour</legend><div class="opts" id="oColor"></div></fieldset>
+    <fieldset><legend>Texture</legend><div class="opts" id="oTex"></div></fieldset>
+    <fieldset><legend>Lines</legend><div class="opts" id="oGrid"></div></fieldset>
+    <button id="paperDone" class="btn" type="button">Use this paper</button>
+  </section>
+
+  <section id="s-write">
+    <div id="pips" role="group" aria-label="Your thirteen chits"></div>
+    <div id="sheet"><label for="wish" id="wishNo">Wish 1 of 13</label><textarea id="wish" maxlength="180" spellcheck="true" placeholder="I finally…"></textarea></div>
+    <p id="writeHint">Write it as if it has already come true.</p>
+    <div class="row">
+      <button id="speak" class="btn alt" type="button"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg><span>Speak it</span></button>
+      <button id="idea" class="btn alt" type="button">Give me an idea</button>
+      <button id="fold" class="btn" type="button">Fold it</button>
+    </div>
+    <div class="row"><button id="rest" class="link" type="button">Let the cat write the rest</button><button id="toBowl" class="link" type="button">Back to the bowl</button></div>
+  </section>
+
+  <section id="s-shake" class="sheetpanel small">
+    <h2>Give the bowl three good shakes</h2>
+    <p>Once they are mixed you can't read them again. When one burns, its words are deleted for good.</p>
+    <div class="row"><button id="shake" class="btn" type="button">Shake the bowl</button><button id="reread" class="btn alt" type="button">Read them once more</button></div>
+    <p id="motionHint" class="motion" hidden>Or give your phone a good shake.</p>
+    <button id="motionBtn" class="link dark" type="button" hidden>Shake with my phone instead</button>
+  </section>
+
+  <section id="s-start" class="sheetpanel">
+    <h2>When do you light the fire?</h2>
+    <div id="starts"></div>
+  </section>
+
+  <section id="s-night"><p id="hint"></p></section>
+
+  <section id="s-last">
+    <div id="lastSheet"><p id="lastText"></p><textarea id="lastWild" maxlength="180" aria-label="Your wild card wish" placeholder="Your wild card! Write any wish you like."></textarea></div>
+    <div class="lastbox">
+      <p>Nobody else is handling this one. What is the first small step?</p>
+      <label for="step1" id="stepLabel">By next week</label>
+      <input id="step1" type="text" maxlength="120" placeholder="Book it, call them, start the file">
+      <div class="row"><button id="copy" class="btn" type="button">Copy my wish</button><button id="again" class="btn alt" type="button">Start a new round</button></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="d-nights" aria-labelledby="h-nights">
+  <button class="x" type="button" aria-label="Close"></button>
+  <h2 id="h-nights">When to burn</h2>
+  <div id="pickStart" class="seg"><button type="button" data-s="21">From 21 December</button><button type="button" data-s="24">From 24 December</button></div>
+  <p id="nightsText"></p>
+  <div id="doors"></div>
+  <div class="row left"><button id="ics" class="btn alt" type="button" hidden>Add these nights to my calendar</button><button id="rush" class="btn alt" type="button" hidden>Burn the rest in one sitting</button><button id="reset" class="btn alt" type="button" hidden>Start over</button></div>
+</dialog>
+
+<dialog id="d-vibe" aria-labelledby="h-vibe">
+  <button class="x" type="button" aria-label="Close"></button>
+  <h2 id="h-vibe">Set the vibe</h2>
+  <div id="vibes"></div>
+  <label class="slide" for="vMusic">Bowls and melody <input id="vMusic" type="range" min="0" max="1" step="0.05" value="0.7"></label>
+  <label class="slide" for="vAmb">Nature sounds <input id="vAmb" type="range" min="0" max="1" step="0.05" value="0.7"></label>
+</dialog>
+
+<dialog id="d-help" aria-labelledby="h-help">
+  <button class="x" type="button" aria-label="Close"></button>
+  <h2 id="h-help">How the ritual works</h2>
+  <ol>
+    <li><b>Write thirteen wishes,</b> one to a chit, as if each has already come true.</li>
+    <li><b>Fold them all the same way</b> and mix them, so you can't tell which is which.</li>
+    <li><b>Burn one a night, for twelve nights,</b> without opening it. Those twelve are handed over.</li>
+    <li><b>Open the thirteenth.</b> That wish is your own job for the year.</li>
+  </ol>
+  <h3>21 or 24 December?</h3>
+  <p>Both are used. The 21st is the winter solstice, the longest night. The 24th opens the Twelve Nights that lead to Epiphany on 6 January. Each night also stands for one month of the coming year, starting with January.</p>
+  <h3>Where it comes from</h3>
+  <p>The Twelve Nights, or Rauhnächte, are an old midwinter custom in German-speaking and Alpine Europe, full of incense smoke and fortune telling. The thirteen wishes part is modern. It doesn't appear in the old folklore records. The cat who reads smoke is ours. Her name is Kajal.</p>
+  <h3>If you burn real paper too</h3>
+  <p>Use a fireproof bowl with water beside it, away from curtains and cats, and stay until the ash is cold.</p>
+  <p class="src">Read more: <a href="https://blog.mylifenote.ai/de/rauhnaechte-de/">dates and rules for 2026/27 (German)</a>, <a href="https://www.austria.info/en/inspiration/raucous-traditions/">Austrian Twelve Nights customs</a>, <a href="https://lindseyjoscott.substack.com/p/ooh-la-la-45">one person's solstice version</a>.</p>
+  <claude-share></claude-share>
+</dialog>
+
+<script src="art.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
